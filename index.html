@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reshh hii💕</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Great+Vibes:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<script>
+document.addEventListener("dblclick", function(e){
+
+    const hearts = ["💖","💕","💗","💞","💓","💘"];
+
+    for(let i=0;i<12;i++){
+
+        const heart = document.createElement("span");
+        heart.className = "click-heart";
+        heart.innerHTML = hearts[Math.floor(Math.random()*hearts.length)];
+
+        heart.style.left = e.clientX + "px";
+        heart.style.top = e.clientY + "px";
+
+        const x = (Math.random()*200 - 100) + "px";
+        const y = (Math.random()*200 - 100) + "px";
+
+        heart.style.setProperty("--x", x);
+        heart.style.setProperty("--y", y);
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },1500);
+    }
+});
+</script>
+<body>
+
+<div id="particles"></div>
+
+
+<section id="intro" class="page active">
+  <div class="glass card center">
+    <h1>Reshh hii  💕</h1>
+    <p>I have something special waiting for you...</p>
+    <h3>Are you ready to open your surprise?</h3>
+    <div class="buttons">
+      <button id="yesBtn">💖 Yes, I'm Ready</button>
+      <button id="noBtn">🙈 Not Yet</button>
+    </div>
+  </div>
+</section>
+<section id="prankPage" class="prank-page hidden">
+  <div class="prank-box">
+      <div class="emoji">😒</div>
+      <h1 id="prankText">Nothing Here...</h1>
+      <p>Your surprise has been cancelled 😂</p>
+  </div>
+</section>
+<div class="unlock-section">
+   <h2>Okay Okay... 😅</h2>
+   <p>You scrolled all the way down.</p>
+
+   <button id="openRealSurprise">
+      💌 Fine... Let It Be, Open The Surprise
+   </button>
+</div>
+<section id="prankPage" class="prank-page" style="display:none;">
+
+    <div class="prank-box">
+        <div class="emoji">😒</div>
+
+        <h1 id="prankText">No Surprise Today!</h1>
+
+        <p>Keep scrolling... 😂</p>
+    </div>
+
+    <div class="unlock-section">
+
+        <h2>Okay Okay... 😅</h2>
+
+        <p>You scrolled all the way down.</p>
+
+        <button id="openRealSurprise">
+            💌 Fine... Let It Be,
+            For Now You Can Open It
+        </button>
+
+    </div>
+
+</section>
+
+<section id="memoryPage" class="page hidden">
+  <button id="musicBtn">🎵</button>
+  <audio id="bgMusic" src="audio/song.mp3" loop></audio>
+
+  <div class="envelope-container">
+    <div class="envelope" id="envelope">💌</div>
+  </div>
+
+  <div class="letter glass">
+    <h2>Dear Sister,</h2>
+    <p id="typewriter"></p>
+  </div>
+
+  <section class="gallery">
+    <h2>💕 Sister Bonding Gallery</h2>
+    <div class="grid">
+   
+      <img src="images/sis2.png">
+      
+    </div>
+  </section>
+  
+
+  <section class="video-section">
+    <h2>🎥 A Special Memory</h2>
+    <button id="watchVideo">Watch Our Memory</button>
+  </section>
+
+  <section class="final">
+    <h2>❤️ No matter how much we grow, you'll always be my sister and my best friend.</h2>
+    <button id="readAgain">💌 Read Again</button>
+  </section>
+</section>
+
+<div id="videoModal" class="modal">
+  <div class="modal-content">
+    <span id="closeModal">&times;</span>
+    <video controls autoplay>
+      <source src="video/WhatsApp Video 2026-06-04 at 2.05.20 PM.mp4" type="video/mp4">
+    </video>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
